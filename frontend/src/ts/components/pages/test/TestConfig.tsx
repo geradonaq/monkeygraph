@@ -19,6 +19,8 @@ import { cn } from "../../../utils/cn";
 import { Anime, AnimeShow } from "../../common/anime";
 import { Button } from "../../common/Button";
 
+import { isGraphMode, setIsGraphMode } from "../../../states/monkeygraph";
+
 const variables = cn(
   "[--card-gap:0.25em] [--font-size:0.5em] [--horizontal-padding:0.4em] [--vertical-padding:0.5rem]",
   "md:[--card-gap:1em] md:[--font-size:0.6em] md:[--horizontal-padding:0.45em] md:[--vertical-padding:0.75rem]",
@@ -33,34 +35,48 @@ const durationMs = 250;
 export function TestConfig(): JSXElement {
   return (
     <>
-      <div
-        class={cn(
-          variables,
-          "group relative mb-8 hidden w-max grid-cols-[1fr_auto_1fr] justify-center place-self-center [font-size:var(--font-size)] md:grid",
-          "mx-auto transition-opacity duration-125",
-          getFocus() || getResultVisible()
-            ? "pointer-events-none opacity-0"
-            : "",
-        )}
-        data-ui-element="testConfig"
-      >
-        <PuncAndNum />
-        <Mode />
-        <Mode2 />
+      <div class="mb-5 flex items-center justify-center gap-2">
+        <button
+          class={cn(
+            "rounded-(--roundness) px-4 py-1.5 text-xs transition-colors",
+            isGraphMode()
+              ? "bg-sub-alt font-semibold text-main shadow-sm"
+              : "text-sub hover:text-text",
+          )}
+          onClick={() => setIsGraphMode(true)}
+        >
+          📈 Desmos Graph Mode
+        </button>
+        <button
+          class={cn(
+            "rounded-(--roundness) px-4 py-1.5 text-xs transition-colors",
+            !isGraphMode()
+              ? "bg-sub-alt font-semibold text-main shadow-sm"
+              : "text-sub hover:text-text",
+          )}
+          onClick={() => setIsGraphMode(false)}
+        >
+          ⌨ Words Mode
+        </button>
       </div>
-      <Button
-        class={cn(
-          "mx-auto flex place-self-center px-4 py-2 text-sub md:hidden",
-        )}
-        variant="button"
-        onClick={() => {
-          showModal("MobileTestConfig");
-        }}
-        text="test settings"
-        fa={{
-          icon: "fa-cog",
-        }}
-      />
+
+      <Show when={!isGraphMode()}>
+        <div
+          class={cn(
+            variables,
+            "group relative mb-8 hidden w-max grid-cols-[1fr_auto_1fr] justify-center place-self-center [font-size:var(--font-size)] md:grid",
+            "mx-auto transition-opacity duration-125",
+            getFocus() || getResultVisible()
+              ? "pointer-events-none opacity-0"
+              : "",
+          )}
+          data-ui-element="testConfig"
+        >
+          <PuncAndNum />
+          <Mode />
+          <Mode2 />
+        </div>
+      </Show>
     </>
   );
 }

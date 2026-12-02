@@ -4,7 +4,6 @@ import { restartTestEvent } from "../../../events/test";
 import { getActivePage } from "../../../states/core";
 import { getFocus } from "../../../states/test";
 import { cn } from "../../../utils/cn";
-import { isDevEnvironment } from "../../../utils/env";
 
 export function Logo(): JSXElement {
   return (
@@ -51,7 +50,7 @@ export function Logo(): JSXElement {
           )}
           data-ui-element="logoSubtext"
         >
-          {isDevEnvironment() ? "localhost" : "monkey see"}
+          desmos speed
         </div>
         <h1
           class={cn("-mt-[0.11em] text-text transition-colors duration-250", {
@@ -59,7 +58,7 @@ export function Logo(): JSXElement {
           })}
           data-ui-element="logoText"
         >
-          monkeytype
+          monkeygraph
         </h1>
       </div>
     </a>

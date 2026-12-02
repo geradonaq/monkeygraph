@@ -28,6 +28,8 @@ import { Monkey } from "./Monkey";
 import { OutOfFocusWarning } from "./OutOfFocusWarning";
 import { Premid } from "./Premid";
 import { TestResult } from "./result/TestResult";
+import { MonkeyGraphTest } from "./MonkeyGraphTest";
+import { isGraphMode } from "../../../states/monkeygraph";
 import { TestConfig } from "./TestConfig";
 import { TestInitFailed } from "./TestInitFailed";
 
@@ -88,13 +90,17 @@ function TypingTest(): JSXElement {
         <TestConfig />
       </div>
 
+      <Show when={isGraphMode()}>
+        <MonkeyGraphTest />
+      </Show>
+
       {/* TODO: inline display instead of class/Show because test-ui/test-logic
           still toggle classes on #typingTest and hold refs into it. Switch to a
           class binding (or Show) once that's moved to signals. */}
       <div
         id="typingTest"
         class="content-grid full-width-padding"
-        style={{ display: isTestInitFailed() ? "none" : undefined }}
+        style={{ display: isTestInitFailed() || isGraphMode() ? "none" : undefined }}
       >
         <div>
           <CapsWarning />
